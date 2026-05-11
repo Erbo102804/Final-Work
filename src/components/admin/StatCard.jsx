@@ -9,45 +9,66 @@ const StatCard = ({ title, value, subtitle, icon, color = 'var(--accent)', trend
       onMouseLeave={() => setHover(false)}
       style={{
         background: 'var(--bg-card)',
-        border: '1px solid var(--border)',
+        border: `1px solid ${hover ? `${color}55` : 'var(--border)'}`,
         borderRadius: 'var(--radius-lg)',
-        padding: 24,
+        padding: 22,
         position: 'relative',
         overflow: 'hidden',
-        transform: hover ? 'translateY(-2px)' : 'translateY(0)',
-        boxShadow: hover ? 'var(--shadow-elevated)' : 'var(--shadow-card)',
-        transition: 'transform 0.2s, box-shadow 0.2s',
+        transform: hover ? 'translateY(-3px)' : 'translateY(0)',
+        boxShadow: hover
+          ? `0 18px 40px rgba(0,0,0,0.45), 0 0 0 1px ${color}33`
+          : 'var(--shadow-card)',
+        transition: 'transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s, border-color 0.2s',
+        animation: 'fadeIn 0.3s ease',
       }}
     >
+      {/* Soft glow */}
+      <div
+        aria-hidden
+        style={{
+          position: 'absolute',
+          top: -60,
+          right: -60,
+          width: 180,
+          height: 180,
+          background: `radial-gradient(circle, ${color}1f 0%, transparent 65%)`,
+          pointerEvents: 'none',
+          opacity: hover ? 1 : 0.7,
+          transition: 'opacity 0.3s',
+        }}
+      />
+
       <div
         style={{
           display: 'flex',
           alignItems: 'flex-start',
           justifyContent: 'space-between',
+          position: 'relative',
         }}
       >
         <div
           style={{
-            fontSize: 13,
-            color: 'var(--text-secondary)',
+            fontSize: 11.5,
+            color: 'var(--text-muted)',
             textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-            fontWeight: 600,
+            letterSpacing: '0.1em',
+            fontWeight: 700,
           }}
         >
           {title}
         </div>
         <div
           style={{
-            width: 36,
-            height: 36,
-            borderRadius: 10,
-            background: `${color}1a`,
+            width: 40,
+            height: 40,
+            borderRadius: 12,
+            background: `linear-gradient(135deg, ${color}33 0%, ${color}11 100%)`,
+            border: `1px solid ${color}33`,
             color,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: 18,
+            fontSize: 20,
           }}
         >
           {icon}
@@ -56,11 +77,13 @@ const StatCard = ({ title, value, subtitle, icon, color = 'var(--accent)', trend
 
       <div
         style={{
-          fontSize: 32,
+          fontSize: 30,
           fontWeight: 800,
           color: '#fff',
-          marginTop: 12,
+          marginTop: 14,
           lineHeight: 1.1,
+          letterSpacing: '-0.02em',
+          position: 'relative',
         }}
       >
         {value}
@@ -69,9 +92,10 @@ const StatCard = ({ title, value, subtitle, icon, color = 'var(--accent)', trend
       {subtitle && (
         <div
           style={{
-            fontSize: 13,
+            fontSize: 12.5,
             color: 'var(--text-muted)',
             marginTop: 4,
+            position: 'relative',
           }}
         >
           {subtitle}
@@ -85,6 +109,7 @@ const StatCard = ({ title, value, subtitle, icon, color = 'var(--accent)', trend
             marginTop: 8,
             color: trend.startsWith('+') ? 'var(--success)' : 'var(--danger)',
             fontWeight: 600,
+            position: 'relative',
           }}
         >
           {trend}
@@ -97,9 +122,10 @@ const StatCard = ({ title, value, subtitle, icon, color = 'var(--accent)', trend
           left: 0,
           right: 0,
           bottom: 0,
-          height: 3,
-          background: color,
-          borderRadius: '0 0 var(--radius-lg) var(--radius-lg)',
+          height: 2,
+          background: `linear-gradient(90deg, transparent 0%, ${color} 50%, transparent 100%)`,
+          opacity: hover ? 1 : 0.5,
+          transition: 'opacity 0.3s',
         }}
       />
     </div>

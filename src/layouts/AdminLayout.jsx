@@ -5,13 +5,16 @@ const AdminLayout = () => (
   <div style={{ minHeight: '100vh', background: 'var(--bg-app)' }}>
     <AdminNavbar />
     <main
+      className="bg-grid"
       style={{
-        marginLeft: 240,
-        padding: 32,
+        marginLeft: 248,
+        padding: '32px 40px',
         minHeight: '100vh',
       }}
     >
-      <Outlet />
+      <div style={{ maxWidth: 1400, margin: '0 auto', position: 'relative', zIndex: 1 }}>
+        <Outlet />
+      </div>
     </main>
   </div>
 );

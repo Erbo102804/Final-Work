@@ -13,10 +13,13 @@ import ClientsPage from '../pages/admin/ClientsPage.jsx';
 import AddClientPage from '../pages/admin/AddClientPage.jsx';
 import TariffsPage from '../pages/admin/TariffsPage.jsx';
 import PaymentsPage from '../pages/admin/PaymentsPage.jsx';
+import EquipmentPage from '../pages/admin/EquipmentPage.jsx';
+import RequestsPage from '../pages/admin/RequestsPage.jsx';
 
 import ClientHome from '../pages/client/ClientHome.jsx';
 import ClientPayments from '../pages/client/ClientPayments.jsx';
 import ClientTariff from '../pages/client/ClientTariff.jsx';
+import ClientEquipment from '../pages/client/ClientEquipment.jsx';
 
 const AppRoutes = () => {
   const { isAuthenticated, role } = useSelector((s) => s.auth);
@@ -42,6 +45,8 @@ const AppRoutes = () => {
           <Route path="clients/add" element={<AddClientPage />} />
           <Route path="tariffs" element={<TariffsPage />} />
           <Route path="payments" element={<PaymentsPage />} />
+          <Route path="equipment" element={<EquipmentPage />} />
+          <Route path="requests" element={<RequestsPage />} />
         </Route>
       </Route>
 
@@ -51,6 +56,7 @@ const AppRoutes = () => {
           <Route path="home" element={<ClientHome />} />
           <Route path="payments" element={<ClientPayments />} />
           <Route path="tariff" element={<ClientTariff />} />
+          <Route path="equipment" element={<ClientEquipment />} />
         </Route>
       </Route>
 

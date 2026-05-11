@@ -11,6 +11,7 @@ export const formatDate = (str) => {
 export const formatCurrency = (n) => {
   if (n === null || n === undefined) return '0 ₸';
   const num = Number(n);
+  if (Number.isNaN(num)) return '0 ₸';
   return `${num.toLocaleString('ru-RU').replace(/,/g, ' ')} ₸`;
 };
 
